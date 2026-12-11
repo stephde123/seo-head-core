@@ -18,7 +18,7 @@ function shc_faq_items( $content ) {
 }
 
 add_filter( 'wpseo_schema_webpage', function ( $data ) {
-	if ( is_singular( 'post' ) ) {
+	if ( is_singular( array( 'post', 'page' ) ) ) {
 		$items = shc_faq_items( get_post_field( 'post_content', get_queried_object_id() ) );
 		if ( $items ) {
 			$data['@type']      = array_values( array_unique( array_merge( (array) $data['@type'], array( 'FAQPage' ) ) ) );
@@ -42,7 +42,7 @@ add_filter( 'wpseo_schema_article', function ( $data ) {
 } );
 
 add_filter( 'wpseo_schema_graph', function ( $graph ) {
-	if ( is_singular( 'post' ) ) {
+	if ( is_singular( array( 'post', 'page' ) ) ) {
 		$url = get_permalink();
 		foreach ( shc_faq_items( get_post_field( 'post_content', get_queried_object_id() ) ) as $n => $item ) {
 			$graph[] = array(

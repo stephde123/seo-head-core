@@ -1,19 +1,27 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-function shc_bildcheck_code() {
-	$code = file_get_contents( dirname( __DIR__ ) . '/assets/bildcheck.js' );
+function shc_bookmarklet_code( $file ) {
+	$code = file_get_contents( dirname( __DIR__ ) . '/assets/' . $file );
 	return trim( preg_replace( '/\n\s*/', '', $code ) );
 }
 
 add_shortcode( 'sh_bildcheck', function () {
-	$code = shc_bildcheck_code();
+	return shc_bookmarklet( 'bildcheck.js', 'Bildgrößen-Check' );
+} );
+
+add_shortcode( 'sh_linkcheck', function () {
+	return shc_bookmarklet( 'linkcheck.js', 'Link-Check' );
+} );
+
+function shc_bookmarklet( $file, $label ) {
+	$code = shc_bookmarklet_code( $file );
 	$href = 'javascript:' . rawurlencode( $code );
 	ob_start();
 	?>
 <div class="sh-bildcheck">
 	<p class="sh-bildcheck-row">
-		<a class="sh-bildcheck-bm" href="<?php echo esc_attr( $href ); ?>" onclick="return false;" draggable="true">Bildgrößen-Check</a>
+		<a class="sh-bildcheck-bm" href="<?php echo esc_attr( $href ); ?>" onclick="return false;" draggable="true"><?php echo esc_html( $label ); ?></a>
 		<button type="button" class="sh-bildcheck-try">Auf dieser Seite ausprobieren</button>
 	</p>
 	<p class="sh-bildcheck-hint">Zieh den schwarzen Button in deine Lesezeichenleiste. Auf jeder beliebigen Seite reicht dann ein Klick auf das Lesezeichen.</p>
@@ -43,4 +51,4 @@ w.querySelector('.sh-bildcheck-copy').addEventListener('click',function(e){var b
 </script>
 	<?php
 	return ob_get_clean();
-} );
+}
