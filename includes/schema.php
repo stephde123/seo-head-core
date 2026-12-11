@@ -107,6 +107,34 @@ add_filter( 'wpseo_schema_graph', function ( $graph ) {
 		);
 	}
 
+	if ( is_single( 'core-web-vitals-studie' ) ) {
+		$date = get_option( 'shc_cwv_latest' );
+		$set  = array(
+			'@type'               => 'Dataset',
+			'@id'                 => get_permalink() . '#dataset',
+			'name'                => 'Core Web Vitals der 1.000 größten .de-, .at- und .ch-Domains (Chrome UX Report)',
+			'description'         => 'Monatliche Auswertung des Chrome UX Report für die 1.000 populärsten Domains mit .de, .at und .ch aus der Tranco-Liste: LCP, INP, CLS, TTFB und FCP als 75. Perzentil, getrennt nach Smartphone und Desktop.',
+			'url'                 => get_permalink(),
+			'license'             => 'https://creativecommons.org/licenses/by/4.0/',
+			'isAccessibleForFree' => true,
+			'inLanguage'          => 'de',
+			'creator'             => $person,
+			'keywords'            => array( 'Core Web Vitals', 'Chrome UX Report', 'LCP', 'INP', 'CLS', 'Web-Performance' ),
+			'spatialCoverage'     => 'Deutschland, Österreich, Schweiz',
+		);
+		if ( $date ) {
+			$set['dateModified'] = $date;
+			$set['distribution'] = array(
+				array(
+					'@type'          => 'DataDownload',
+					'encodingFormat' => 'text/csv',
+					'contentUrl'     => content_url( 'uploads/cwv-studie/crux-' . $date . '.csv' ),
+				),
+			);
+		}
+		$graph[] = $set;
+	}
+
 	if ( is_page( 'ki-crawler-monitor' ) ) {
 		$date = get_option( 'shc_kicm_latest' );
 		$repo = 'https://github.com/stephde123/ki-crawler-monitor';
