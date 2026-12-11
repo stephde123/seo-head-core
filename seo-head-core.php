@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SEO Head Core
  * Description: Head-Cleanup, Inhaltsverzeichnis, Lesezeit, ähnliche Artikel, Datum, IndexNow und ein paar Wartungs-Endpunkte für seo-head.de.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Plugin URI: https://github.com/stephde123/seo-head-core
  * License: GPL-2.0-or-later
  * Author: Stephan Depta
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHC_VERSION', '1.5.0' );
+define( 'SHC_VERSION', '1.6.0' );
 
 add_action( 'init', function () {
 	remove_action( 'wp_head', 'rsd_link' );
@@ -294,6 +294,7 @@ add_action( 'rest_api_init', function () {
 
 require_once __DIR__ . '/includes/ki-check.php';
 require_once __DIR__ . '/includes/schema.php';
+require_once __DIR__ . '/includes/bildcheck.php';
 
 add_filter( 'wpseo_schema_person', function ( $data ) {
 	$same = get_option( 'shc_person_sameas' );

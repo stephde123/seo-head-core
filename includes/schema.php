@@ -91,6 +91,22 @@ add_filter( 'wpseo_schema_graph', function ( $graph ) {
 		);
 	}
 
+	if ( is_page( 'bildgroessen-check' ) ) {
+		$graph[] = array(
+			'@type'               => 'WebApplication',
+			'@id'                 => get_permalink() . '#app',
+			'name'                => 'Bildgrößen-Check',
+			'url'                 => get_permalink(),
+			'description'         => 'Bookmarklet, das auf jeder Website zeigt, welche Bilder größer geladen werden als ihre Anzeigebreite und Pixeldichte verlangen, mit sizes-Wert pro Bild.',
+			'applicationCategory' => 'DeveloperApplication',
+			'operatingSystem'     => 'Web',
+			'isAccessibleForFree' => true,
+			'inLanguage'          => 'de',
+			'offers'              => array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR' ),
+			'creator'             => $person,
+		);
+	}
+
 	if ( is_page( 'ki-crawler-monitor' ) ) {
 		$date = get_option( 'shc_kicm_latest' );
 		$repo = 'https://github.com/stephde123/ki-crawler-monitor';
